@@ -1,0 +1,20 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد ورود___ (صفحه ورود اسم)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen active" id="nameSetup">
+  <div class="card" style="text-align:center;">
+    <h1>👑 بازی سلطنتی</h1>
+    <h2>👤 نام بازیکن</h2>
+    <input type="text" id="playerNameInput" placeholder="نامت را وارد کن" maxlength="24" autocomplete="nickname">
+    <button class="primary" onclick="doLogin()">ورود</button>
+  </div>
+</div>
+
+<!-- لیست بازی‌ها (ادامه ___کد لیست بازی___) -->
+<div class="screen" id="gameLibrary">
+  <div class="card" style="text-align:center;">
+    <h2>🕹️ لیست بازی‌ها</h2>
+    <button class="primary" onclick="goScreen('snakeModeSelect')" style="margin-bottom:10px;">🐍 بازی مار</button>
+    <button class="primary" onclick="goScreen('chessModeSelect')" style="margin-bottom:10px;">♟️ بازی شطرنج</button>
+  </div>
+</div>
