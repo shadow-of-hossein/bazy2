@@ -1,0 +1,38 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد مار بازی___ (HTML - صفحه انتخاب مود مار)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="snakeModeSelect">
+  <div class="card" style="text-align:center;">
+    <h2>🐍 بازی مار</h2>
+    <button class="primary" onclick="selectGameMode('snake','single')">🎮 تک‌نفره</button>
+    <div style="height:8px;"></div>
+    <button class="primary blue" onclick="selectGameMode('snake','multi')">🌐 چندنفره</button>
+    <button class="secondary" onclick="goScreen('gameLibrary')" style="width:100%;margin-top:12px;">بازگشت</button>
+    <div class="version">نسخه مار 1.0.0</div>
+  </div>
+</div>
+
+<!-- ___کد مار بازی___ (HTML - تنظیمات مار) -->
+<div class="screen" id="snakeSetup">
+  <div class="card">
+    <h2>🐍 تنظیمات مار</h2>
+    <div style="text-align:center;color:#ffd;margin:8px 0 4px;">🎨 رنگ مار</div>
+    <div class="color-row" id="snakeColors"></div>
+    <div class="setting-row"><label>🎨 رنگ دلخواه</label><input type="color" id="snakeCustomColor" value="#4caf50"></div>
+    <div class="section-title">⚙️ تنظیمات</div>
+    <div class="setting-row"><label>🐢 سرعت</label><select id="snakeSpeed"><option value="400">خیلی آهسته</option><option value="280">آهسته</option><option value="200" selected>متوسط</option><option value="140">سریع</option><option value="95">خیلی سریع</option></select></div>
+    <div class="setting-row"><label>🧱 برخورد دیوار</label><select id="snakeWall"><option value="die" selected>می‌میری</option><option value="wrap">دور می‌زنی</option></select></div>
+    <div class="setting-row"><label>🐍 برخورد خود</label><select id="snakeSelf"><option value="die" selected>می‌میری</option><option value="pass">رد می‌شی</option></select></div>
+    <div class="setting-row"><label>📏 ابعاد</label><select id="snakeDims"><option value="8">۸×۸</option><option value="14">۱۴×۱۴</option><option value="20" selected>۲۰×۲۰</option><option value="28">۲۸×۲۸</option><option value="36">۳۶×۳۶</option></select></div>
+    <div class="setting-row"><label>🌱 مدل رشد</label><select id="snakeGrowth"><option value="expand" selected>رشد مار + نقشه</option><option value="limited">محدود</option></select></div>
+    <div class="setting-row"><label>🖥️ تمام‌صفحه</label><input type="checkbox" id="snakeFullscreen"></div>
+    <div class="setting-row"><label>🎨 رنگ تیره مپ</label><input type="color" id="snakeMapDark" value="#2c5a2a"></div>
+    <div class="setting-row"><label>🎨 رنگ روشن مپ</label><input type="color" id="snakeMapLight" value="#3e7d3a"></div>
+    <div class="setting-row"><label>🖼️ پس‌زمینه</label><input type="color" id="snakeBg" value="#0a1f0a"></div>
+    <div class="setting-row"><label>⏱️ زمان (دقیقه)</label><input type="number" id="snakeTimer" value="3" min="1" max="30"></div>
+    <div class="setting-row"><label>🤖 تعداد ربات</label><input type="number" id="snakeBots" value="0" min="0" max="5"></div>
+    <button class="secondary" onclick="openSettings()" style="width:100%;margin-top:10px;">✨ قابلیت‌های ویژه</button>
+    <button class="primary" onclick="continueSnakeSetup()" style="margin-top:10px;">ادامه</button>
+    <button class="secondary" onclick="goScreen('snakeModeSelect')" style="width:100%;margin-top:6px;">بازگشت</button>
+  </div>
+</div>
