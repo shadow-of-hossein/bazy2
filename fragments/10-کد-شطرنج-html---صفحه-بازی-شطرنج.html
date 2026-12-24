@@ -1,0 +1,21 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد شطرنج___ (HTML - صفحه بازی شطرنج)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="chessGameScreen">
+  <div class="hud">
+    <div style="font-size:.78rem;color:#ffe8a6;">👤 <span id="chessPlayerName">بازیکن</span></div>
+    <div id="chessTurnLabel" style="font-size:.85rem;color:#ffd;">نوبت: سفید</div>
+    <div class="timer-display" id="chessTimerDisplay">--:--</div>
+    <button class="danger exit-btn" onclick="leaveChessGame()">خروج</button>
+  </div>
+  <div class="board-wrap"><div class="board" id="chessBoard"></div></div>
+  <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;width:100%;margin-top:2px;">
+    <button class="emoji-btn" onclick="chessPickEmote('😂')">😂</button>
+    <button class="emoji-btn" onclick="chessPickEmote('😎')">😎</button>
+    <button class="emoji-btn" onclick="chessPickEmote('😍')">😍</button>
+    <button class="emoji-btn" onclick="chessPickEmote('😡')">😡</button>
+    <button class="emoji-btn" onclick="chessPickEmote('👑')">👑</button>
+    <button class="emoji-btn" onclick="chessPickEmote('💀')">💀</button>
+  </div>
+  <button class="danger exit-btn" onclick="leaveChessGame()" style="margin-top:8px;">🏠 خروج</button>
+</div>
