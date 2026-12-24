@@ -1,0 +1,59 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد مار بازی___ + ___کد شطرنج___ (HTML - صفحات مشترک چندنفره)
+     این صفحه‌ها توسط هر دو بازی استفاده می‌شن
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="multiMenu">
+  <div class="card">
+    <h2 id="multiMenuTitle">🌐 بازی چندنفره</h2>
+    <button class="primary" onclick="goScreen('hostSetup')">🎧 ساخت اتاق جدید</button>
+    <div style="margin-top:14px;">
+      <h3>🏘️ اتاق‌های موجود</h3>
+      <div id="publicRooms" class="players-list"><div class="status-badge wait">در حال دریافت...</div></div>
+      <div id="publicRoomStatus" class="status-badge"></div>
+      <button class="secondary" onclick="refreshPublicRooms()" style="width:100%;margin-top:6px;">🔄 تازه‌سازی</button>
+    </div>
+    <button class="secondary" onclick="goScreen(state.currentGame==='chess'?'chessModeSelect':'snakeModeSelect')" style="width:100%;margin-top:12px;">بازگشت</button>
+  </div>
+</div>
+
+<div class="screen" id="hostSetup">
+  <div class="card">
+    <h2>🎧 ساخت اتاق</h2>
+    <div class="setting-row"><label>🏠 نام اتاق</label><input type="text" id="hostRoomName" placeholder="نام اتاق (فارسی هم قبول است)" maxlength="40"></div>
+    <div class="setting-row"><label>👥 حداکثر بازیکن</label><input type="number" id="hostRoomMax" value="4" min="2" max="8"></div>
+    <p style="color:#889;font-size:.78rem;text-align:center;margin:6px 0;">این نام، شناسه‌ی اتاق توست.</p>
+    <div id="hostStatus" class="status-badge"></div>
+    <button class="primary" id="hostCreateBtn" onclick="createRoom()">🏠 ساخت اتاق</button>
+    <button class="secondary" onclick="goScreen('multiMenu')" style="width:100%;margin-top:6px;">بازگشت</button>
+  </div>
+</div>
+
+<div class="screen" id="lobby">
+  <div class="card">
+    <h2>🏠 اتاق <span id="lobbyRoomName" style="color:#ffaa44;"></span></h2>
+    <div class="setting-row"><label>🎨 رنگ تو</label><input type="color" id="lobbyColor" value="#4caf50"></div>
+    <h3 style="margin-top:12px;">👥 بازیکنان</h3>
+    <div class="players-list" id="lobbyPlayersList"></div>
+    <div id="hostSettingsPanel" class="hidden">
+      <div class="section-title">⚙️ تنظیمات اتاق (میزبان)</div>
+      <div id="hostSettingsContent"></div>
+    </div>
+    <div id="clientRoomSettings" class="hidden" style="margin-top:12px;">
+      <div class="section-title">👁️ تنظیمات میزبان</div>
+      <div id="clientRoomSettingsList" class="players-list"></div>
+    </div>
+    <div id="lobbyWaitMsg" class="hidden" style="text-align:center;color:#fa3;margin:10px 0;font-size:.85rem;">⏳ در انتظار شروع بازی...</div>
+    <button class="primary hidden" id="lobbyStartBtn" onclick="hostStartGame()">🔥 شروع بازی</button>
+    <button class="secondary" onclick="leaveLobby()" style="width:100%;margin-top:6px;">🚪 خروج از اتاق</button>
+  </div>
+</div>
+
+<div class="screen" id="powerSelect">
+  <div class="card" style="text-align:center;">
+    <h2>⚡ انتخاب قدرت</h2>
+    <p style="color:#ddd;font-size:.86rem;">هر بازیکن یک قدرت؛ قدرت‌های انتخاب‌شده قفل می‌شوند.</p>
+    <div id="powerChoices" class="players-list"></div>
+    <div id="powerSelectionStatus" class="status-badge wait">یک قدرت انتخاب کن</div>
+    <button class="primary" id="confirmPowerBtn" onclick="confirmPowerSelection()" disabled>تأیید قدرت</button>
+  </div>
+</div>
