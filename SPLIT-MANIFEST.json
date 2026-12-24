@@ -1,0 +1,40 @@
+{
+  "source": "nb.html",
+  "preserves_original_section_order": true,
+  "html_fragments": [
+    "01-کد-لیست-بازی-html-آیکون-های-ثابت-لیست-بازی-ها.html",
+    "02-کد-ورود-صفحه-ورود-اسم.html",
+    "03-کد-پنل-تنظیمات-ورود-ادمین-پنل-تنظیمات.html",
+    "04-کد-چرخدنده-مودال-پروفایل-با-تمام-صفحه.html",
+    "05-کد-صفحه-چت.html",
+    "06-کد-مار-بازی-html---صفحه-انتخاب-مود-مار.html",
+    "07-کد-شطرنج-html---صفحه-انتخاب-مود-شطرنج.html",
+    "08-کد-مار-بازی-کد-شطرنج-html---صفحات-مشترک-چندنف.html",
+    "09-کد-مار-بازی-html---صفحه-بازی-مار.html",
+    "10-کد-شطرنج-html---صفحه-بازی-شطرنج.html",
+    "11-کد-مشترک-html---صفحه-نتیجه---مشترک-بین-مار-و-.html",
+    "12-کد-بازی-های-دیگه.html"
+  ],
+  "javascript_sections": [
+    "01-کد-اتصال-گت-هاپ-به-فلوت.js",
+    "02-کد-مشترک-js---utilities.js",
+    "03-کد-مشترک-js---state-سراسری.js",
+    "04-کد-مشترک-js---navigation-و-آیکون-های-ثابت.js",
+    "05-کد-ورود-js.js",
+    "06-کد-مشترک-js---global-presence-و-chat-helpers.js",
+    "07-کد-صفحه-چت-js.js",
+    "08-کد-چرخدنده-js.js",
+    "09-کد-پنل-تنظیمات-js.js",
+    "10-کد-اتصال-انلاین.js",
+    "11-کد-مشترک-js---mode-selection-power-select-fea.js",
+    "12-کد-مار-بازی-js.js",
+    "13-کد-شطرنج-js.js",
+    "14-کد-مشترک-js---result.js",
+    "15-کد-مشترک-js---scheduled-reset-init.js"
+  ],
+  "notes": [
+    "CSS, HTML sections, and JavaScript sections were extracted using the source file separator comments.",
+    "HTML fragments load in original order before classic JavaScript files.",
+    "JavaScript files load sequentially to preserve shared global declarations and function availability."
+  ]
+}
