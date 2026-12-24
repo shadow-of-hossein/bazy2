@@ -1,0 +1,21 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد مشترک___ (HTML - صفحه نتیجه - مشترک بین مار و شطرنج)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="resultScreen">
+  <div class="rank-card">
+    <h2>🏆 پایان بازی</h2>
+    <div id="rankList" style="margin:18px 0;font-size:1.1rem;"></div>
+    <button class="primary" id="resultReturnBtn" onclick="returnFromResult()">بازگشت</button>
+  </div>
+</div>
+
+<!-- ___کد مشترک___ (HTML - مودال قابلیت‌های ویژه) -->
+<div class="modal" id="settingsModal">
+  <div class="modal-card">
+    <h2>⚙️ قابلیت‌های ویژه</h2>
+    <p style="color:#889;font-size:.82rem;text-align:center;margin-bottom:10px;">هر قابلیتی که روشن کنی، توی بازی فعال می‌شه</p>
+    <div id="featuresList"></div>
+    <p id="clientLockMsg" class="hidden" style="color:#fa3;font-size:.8rem;text-align:center;margin:8px 0;">🔒 در چندنفره، تنظیمات توسط میزبان کنترل می‌شود</p>
+    <button class="primary" onclick="closeSettings()" style="margin-top:12px;">باشه</button>
+  </div>
+</div>
