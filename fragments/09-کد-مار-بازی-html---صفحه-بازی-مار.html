@@ -1,0 +1,22 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد مار بازی___ (HTML - صفحه بازی مار)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="snakeGameScreen">
+  <div class="hud">
+    <div style="font-size:.78rem;color:#ffe8a6;">👤 <span id="gamePlayerName">بازیکن</span></div>
+    <div id="scoresContainer" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div class="timer-display" id="timerDisplay">00:00</div>
+    <button class="danger exit-btn" onclick="leaveSnakeGame()">خروج</button>
+  </div>
+  <canvas id="snakeCanvas"></canvas>
+  <div class="powerbar" id="powerBar"></div>
+  <div class="emote-row" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;width:100%;margin-top:2px;">
+    <button class="emoji-btn" onclick="sendEmote('😂')">😂</button>
+    <button class="emoji-btn" onclick="sendEmote('😎')">😎</button>
+    <button class="emoji-btn" onclick="sendEmote('😍')">😍</button>
+    <button class="emoji-btn" onclick="sendEmote('😡')">😡</button>
+    <button class="emoji-btn" onclick="sendEmote('👑')">👑</button>
+    <button class="emoji-btn" onclick="sendEmote('💀')">💀</button>
+  </div>
+  <button class="danger exit-btn" onclick="leaveSnakeGame()" style="margin-top:8px;">🏠 خروج</button>
+</div>
