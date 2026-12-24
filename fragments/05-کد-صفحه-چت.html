@@ -1,0 +1,17 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد صفحه چت___
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="chatScreen">
+  <div class="chat-layout">
+    <div class="chat-header">
+      <h2>💬 چت جمعی</h2>
+      <div id="chatOnlineCount" class="status-badge ok">0</div>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" maxlength="300" placeholder="پیامت...">
+      <button class="primary" onclick="sendChatMessage()">ارسال</button>
+    </div>
+    <button class="secondary chat-back-row" onclick="closeChat()" style="width:100%;">بازگشت</button>
+  </div>
+</div>
