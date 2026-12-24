@@ -1,0 +1,102 @@
+/* ═══════════════════════════════════════════════════════════
+   ___کد مار بازی___ (JS)
+   ═══════════════════════════════════════════════════════════ */
+function populateSnakeColors() {
+  const box = document.getElementById('snakeColors'); if (!box) return;
+  box.innerHTML = '';
+  COLORS.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'color-option'; div.style.background = c; div.dataset.color = c;
+    if (c===state.myColor) div.classList.add('selected');
+    div.onclick = () => {
+      box.querySelectorAll('.color-option').forEach(o=>o.classList.remove('selected'));
+      div.classList.add('selected');
+      state.myColor = c;
+      document.getElementById('snakeCustomColor').value = c;
+    };
+    box.appendChild(div);
+  });
+}
+function continueSnakeSetup() {
+  state.myColor = document.getElementById('snakeCustomColor').value;
+  state.settings = { ...state.settings,
+    speed: parseInt(document.getElementById('snakeSpeed').value),
+    wallMode: document.getElementById('snakeWall').value,
+    selfCollision: document.getElementById('snakeSelf').value,
+    gridSize: parseInt(document.getElementById('snakeDims').value),
+    displayMode: document.getElementById('snakeFullscreen').checked ? 'fullscreen' : 'square',
+    growthMode: document.getElementById('snakeGrowth').value,
+    mapDark: document.getElementById('snakeMapDark').value,
+    mapLight: document.getElementById('snakeMapLight').value,
+    bgColor: document.getElementById('snakeBg').value,
+    timer: Math.max(1, Math.min(30, parseInt(document.getElementById('snakeTimer').value)||3)),
+    bots: Math.max(0, Math.min(5, parseInt(document.getElementById('snakeBots').value)||0)),
+  };
+  if (state.setupTarget==='multi') { goScreen('multiMenu'); return; }
+  state.selectedPower = null; state.selectedPowers = {};
+  renderPowerChoices(); goScreen('powerSelect');
+}
+
+function startSnakeGame() {
+  resetSnakeData();
+  goScreen('snakeGameScreen');
+  updateSnakeCanvasSize();
+  buildSnakePowerBar();
+  updateScoresUI();
+  document.getElementById('gamePlayerName').textContent = state.myName;
+  startSnakeTimer(state.settings.timer);
+  if (state.settings.displayMode==='fullscreen') {
+    tryRequestFullscreen();
+    setTimeout(()=>{ updateSnakeCanvasSize(); drawSnakeGame(); }, 350);
+  }
+  startSnakeRenderer();
+  snakeTick();
+  updatePresence({doing:'playing', game:'snake'});
+}
+
+function resetSnakeData() {
+  const user = currentUser();
+  const g = state.settings.gridSize;
+  const mid = Math.floor(g/2);
+  let startLen = state.features.bigStart ? 8 : 4;
+  startLen = Math.max(1, Math.min(startLen, Math.floor(g/2)-1));
+  let head = {x:mid, y:mid}, dir = 'RIGHT';
+  if (state.setupTarget==='multi') {
+    const realPlayers = state.players.filter(p=>!p.isSpectator).sort((a,b)=>(a.id||'').localeCompare(b.id||''));
+    const slot = Math.max(0, realPlayers.findIndex(p=>p.id===user.id)) % 8;
+    const starts = [{x:2,y:mid,d:'RIGHT'},{x:g-3,y:mid,d:'LEFT'},{x:mid,y:2,d:'DOWN'},{x:mid,y:g-3,d:'UP'},{x:2,y:2,d:'RIGHT'},{x:g-3,y:2,d:'LEFT'},{x:2,y:g-3,d:'RIGHT'},{x:g-3,y:g-3,d:'LEFT'}];
+    const sp = starts[slot];
+    head = {x:Math.max(2,Math.min(g-3,sp.x)), y:Math.max(2,Math.min(g-3,sp.y))};
+    dir = sp.d;
+  }
+  state.snake = [];
+  for (let i=0; i<startLen; i++) {
+    const dx = dir==='RIGHT'?-1 : dir==='LEFT'?1 : 0;
+    const dy = dir==='DOWN'?-1 : dir==='UP'?1 : 0;
+    state.snake.push({x:Math.max(0,Math.min(g-1,head.x+dx*i)), y:Math.max(0,Math.min(g-1,head.y+dy*i))});
+  }
+  state.direction = dir; state.nextDirection = dir;
+  state.score = 0; state.gameActive = true; state.gameEnded = false;
+  state.items = []; state.powerActiveUntil = 0; state.powerCooldownUntil = 0; state.powerActive = false;
+  state.iceUntil = 0; state.iceCasterId = null; state.iceRocket = null; state.scoreMultiplierUntil = 0;
+  state.shieldMoves = 0; state.chainCount = 0; state.chainTimer = 0;
+  state.speedBoost = 0; state.tick = 0;
+  state.emote = ''; state.emoteUntil = 0;
+  if (state.features.portal) state.portals = [{x:Math.floor(g*0.15), y:Math.floor(g*0.15)}, {x:Math.floor(g*0.85), y:Math.floor(g*0.85)}];
+  else state.portals = [];
+  for (let i=0; i<6; i++) { const it = generateItem(); if (it) state.items.push(it); }
+  state.bots = [];
+  const shouldSpawnBots = state.setupTarget==='single' || (state.setupTarget==='multi' && state.isHost);
+  if (shouldSpawnBots) {
+    const botCount = Math.max(0, Math.min(5, parseInt(state.settings.bots)||0));
+    for (let bi=0; bi<botCount; bi++) {
+      const bx = Math.max(2, Math.min(g-3, mid+(bi%3-1)*3));
+      const by = Math.max(2, Math.min(g-3, mid+(Math.floor(bi/3)-1)*3));
+      state.bots.push({ id:'bot-'+bi, name:'ربات '+(bi+1), color:COLORS[(bi+2)%COLORS.length], snake:[{x:bx,y:by},{x:Math.max(0,bx-1),y:by},{x:Math.max(0,bx-2),y:by}], direction:'RIGHT', score:0, active:true, isBot:true });
+    }
+  }
+  state.remotePlayers = state.bots.slice();
+}
+
+function getItemType() {
+  const types = SNAKE_ITEM_TYPES.filter(t=>!t.requires || stat
