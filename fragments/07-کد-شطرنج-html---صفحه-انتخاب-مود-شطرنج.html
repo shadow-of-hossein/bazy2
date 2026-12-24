@@ -1,0 +1,36 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد شطرنج___ (HTML - صفحه انتخاب مود شطرنج)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="chessModeSelect">
+  <div class="card" style="text-align:center;">
+    <h2>♟️ بازی شطرنج</h2>
+    <button class="primary" onclick="selectGameMode('chess','single')">🎮 تک‌نفره</button>
+    <div style="height:8px;"></div>
+    <button class="primary blue" onclick="selectGameMode('chess','multi')">🌐 چندنفره</button>
+    <button class="secondary" onclick="goScreen('gameLibrary')" style="width:100%;margin-top:12px;">بازگشت</button>
+    <div class="version">نسخه شطرنج 1.0.0</div>
+  </div>
+</div>
+
+<!-- ___کد شطرنج___ (HTML - تنظیمات شطرنج) -->
+<div class="screen" id="chessSetup">
+  <div class="card">
+    <h2>♟️ تنظیمات شطرنج</h2>
+    <div class="setting-row"><label>👥 تعداد بازیکن</label>
+      <select id="chessPlayersN"><option value="2" selected>۲</option><option value="3">۳</option><option value="4">۴</option></select>
+    </div>
+    <div class="setting-row hidden" id="chessMapRow"><label>🗺️ نقشه</label>
+      <select id="chessMapType"><option value="square" selected>مربع</option><option value="tri">مثلثی</option></select>
+    </div>
+    <div class="setting-row"><label>🎨 رنگ مهره من</label><input type="color" id="chessPieceColor" value="#5b8def"></div>
+    <div class="setting-row"><label>🎨 رنگ مهره حریف</label><input type="color" id="chessOppColor" value="#e05252"></div>
+    <div class="setting-row"><label>🎨 زمینه روشن</label><input type="color" id="chessMapLight" value="#e8ecf6"></div>
+    <div class="setting-row"><label>🎨 زمینه تیره</label><input type="color" id="chessMapDark" value="#2c5a2a"></div>
+    <div class="setting-row"><label>🖼️ پس‌زمینه</label><input type="color" id="chessBg" value="#0a1f0a"></div>
+    <div class="setting-row"><label>⏱️ تایمر</label><input type="checkbox" id="chessUseTimer" checked></div>
+    <div class="setting-row"><label>⏱️ زمان (دقیقه)</label><input type="number" id="chessTime" value="5" min="1" max="60"></div>
+    <div class="setting-row"><label>🤖 تعداد ربات</label><input type="number" id="chessBots" value="1" min="0" max="3"></div>
+    <button class="primary" onclick="continueChessSetup()" style="margin-top:10px;">شروع</button>
+    <button class="secondary" onclick="goScreen('chessModeSelect')" style="width:100%;margin-top:6px;">بازگشت</button>
+  </div>
+</div>
