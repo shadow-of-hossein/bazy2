@@ -1,0 +1,29 @@
+<!-- ═══════════════════════════════════════════════════════════
+     ___کد پنل تنظیمات___ (ورود ادمین + پنل تنظیمات)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="screen" id="pinGateScreen">
+  <div class="card" style="max-width:360px;">
+    <h2>🔐 ورود به پنل تنظیمات</h2>
+    <div class="setting-row"><label>🔑 رمز</label><input type="password" id="pinPwInput" placeholder="رمز"></div>
+    <button class="primary" onclick="enterPinPanel()">ورود</button>
+    <button class="secondary" onclick="goScreen('gameLibrary')" style="width:100%;margin-top:6px;">بازگشت</button>
+  </div>
+</div>
+
+<div class="screen" id="pinPanelScreen">
+  <div class="card">
+    <h2>⚙️ پنل تنظیمات</h2>
+    <div class="section-title">🔄 ریست‌ها</div>
+    <div class="setting-row" style="flex-wrap:wrap;justify-content:center;gap:6px;">
+      <button class="secondary" onclick="pinRefreshAll()">🔄 ریفرش فوری</button>
+      <button class="secondary" onclick="pinScheduleReset('normal')">⏰ ریست عادی زمان‌بندی</button>
+      <button class="secondary" onclick="pinScheduleReset('full')">♻️ ریست کامل</button>
+    </div>
+    <div class="section-title">🔐 امنیت</div>
+    <button class="secondary" onclick="pinChangePw()" style="width:100%;">🔑 تغییر رمز پنل</button>
+    <div class="section-title">👥 کاربران آنلاین</div>
+    <div id="pinUsers"></div>
+    <div id="pinLog" style="font-size:.75rem;opacity:.7;margin:8px 0;text-align:center;"></div>
+    <button class="secondary" onclick="goScreen('gameLibrary')" style="width:100%;">بازگشت</button>
+  </div>
+</div>
